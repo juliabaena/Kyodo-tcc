@@ -1,0 +1,60 @@
+/* ==========================================================================
+   Página Cardápio
+   ========================================================================== */
+
+/* Quadro "O que mudou no cardápio" */
+.menu-changes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 26px;
+  margin: 12px 0 4px;
+  padding: 10px 14px;
+  border: 1px solid var(--color-gold);
+  font-size: 12.5px;
+}
+
+.menu-changes strong {
+  color: var(--color-gold);
+}
+
+/* Título de cada categoria (alvo da rolagem pela lista de categorias) */
+.menu-section-title {
+  margin: 22px 0 10px;
+  color: var(--color-gold);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  scroll-margin-top: 20px;
+}
+
+.menu-grid-spaced {
+  margin-top: 12px;
+}
+
+/* Card de destaque do Festival (foto + preços lado a lado) */
+.card--featured {
+  flex-direction: row;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.card--featured .card__photo {
+  flex: 1 1 280px;
+  width: auto;
+  height: 220px;
+}
+
+.card--featured .card__body {
+  flex: 1 1 280px;
+  padding: 16px 18px;
+}
+
+.card--featured .card__title {
+  color: var(--color-gold);
+  font-size: 17px;
+}
+
+.card--featured .price-table {
+  margin-top: 10px;
+}

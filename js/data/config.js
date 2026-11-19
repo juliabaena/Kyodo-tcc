@@ -1,0 +1,13 @@
+/**
+ * Configurações gerais do site.
+ * Este arquivo cria o "namespace" KYODO, usado por todos os outros scripts.
+ */
+window.KYODO = window.KYODO || {};
+
+KYODO.config = {
+  /** Pasta onde ficam as fotos (relativa ao index.html). */
+  caminhoImagens: 'img/',
+
+  /** Texto exibido quando o preço ainda não foi confirmado pelo proprietário. */
+  precoPendente: 'R$ 00,00',
+};

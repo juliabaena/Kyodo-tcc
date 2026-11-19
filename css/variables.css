@@ -1,0 +1,34 @@
+/* ==========================================================================
+   Variáveis de design (cores, medidas e tipografia)
+   Altere aqui para mudar a identidade visual do site inteiro.
+   ========================================================================== */
+
+:root {
+  /* Cores */
+  --color-sidebar: #1d1d1d;
+  --color-panel: rgba(29, 29, 29, 0.97);
+  --color-card: #272727;
+  --color-card-placeholder: #2a2a2a;
+  --color-gold: #e0a63a;
+  --color-red: #c4161c;
+  --color-red-dark: #a81217;
+  --color-text: #ece8e2;
+  --color-text-soft: #cfcac3;
+  --color-muted: #a9a49c;
+  --color-line: #3a3a3a;
+  --color-page-bg: #f4f2ee;
+  --color-nav-bg: #141414;
+  --color-whatsapp: #25d366;
+
+  /* Layout desktop */
+  --sidebar-left: 24.5vw;
+  --sidebar-width: 290px;
+
+  /* Layout mobile */
+  --mobile-header-height: 61px;
+
+  /* Tipografia */
+  --font-base: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-size-base: 13px;
+  --font-size-small: 11.5px;
+}

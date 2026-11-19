@@ -1,0 +1,96 @@
+/* ==========================================================================
+   Página Sobre nós
+   ========================================================================== */
+
+.about-hero {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 26px;
+  align-items: center;
+}
+
+.about-hero__title {
+  margin-bottom: 10px;
+  color: #fff;
+  font-size: 26px;
+  line-height: 1.25;
+}
+
+.about-hero__title em {
+  color: var(--color-gold);
+  font-style: normal;
+}
+
+.about-hero__image {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+}
+
+.tagline {
+  margin-bottom: 8px;
+  color: var(--color-gold);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* ---------- Linha do tempo ---------- */
+
+.timeline {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+  margin-top: 16px;
+  list-style: none;
+}
+
+.timeline li {
+  padding-top: 8px;
+  border-top: 3px solid var(--color-red);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.timeline__year {
+  display: block;
+  color: var(--color-gold);
+  font-size: 18px;
+}
+
+/* ---------- Títulos de seção ---------- */
+
+.section-title {
+  margin: 28px 0 10px;
+  color: var(--color-gold);
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  scroll-margin-top: 20px;
+}
+
+/* ---------- Cards informativos e equipe ---------- */
+
+.info-card {
+  padding: 14px;
+  background: var(--color-card);
+}
+
+.info-card__title {
+  display: block;
+  margin-bottom: 4px;
+  color: #fff;
+  font-size: 14px;
+}
+
+.team-card__photo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 120px;
+  margin-bottom: 10px;
+  border: 2px dashed #666;
+  color: #999;
+  font-size: 12px;
+  text-align: center;
+}

@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Kyodo Temaki House: o primeiro rodízio de temaki de São Paulo, em Osasco. Festival de Temaki, cardápio com fotos, horários e reservas.">
+  <title>Kyodo Temaki House · Protótipo do site</title>
+
+  <!-- Estilos: da base para o específico -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages/inicio.css">
+  <link rel="stylesheet" href="css/pages/cardapio.css">
+  <link rel="stylesheet" href="css/pages/contato.css">
+  <link rel="stylesheet" href="css/pages/sobre.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <!-- Scripts: dados → utilitários → renderização → navegação → início -->
+  <script src="js/data/config.js" defer></script>
+  <script src="js/data/festival.js" defer></script>
+  <script src="js/data/horarios.js" defer></script>
+  <script src="js/data/cardapio.js" defer></script>
+  <script src="js/utils.js" defer></script>
+  <script src="js/render.js" defer></script>
+  <script src="js/router.js" defer></script>
+  <script src="js/interacoes.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <!-- Foto de fundo (trocada por js/router.js conforme a página) -->
+  <div class="page-background" data-fundo aria-hidden="true"></div>
+
+  <!-- ===================== Cabeçalho mobile ===================== -->
+  <header class="mobile-header">
+    <img src="img/logo.png" alt="Kyodo Temaki House">
+    <span>Atualizado em nov. 2026</span>
+  </header>
+
+  <div class="mobile-nav">
+    <nav class="main-nav main-nav--mobile" aria-label="Menu principal">
+      <a href="#inicio" data-page="inicio">PÁGINA INICIAL</a>
+      <a href="#festival" data-page="festival">FESTIVAL</a>
+      <a href="#cardapio" data-page="cardapio">CARDÁPIO</a>
+      <a href="#contato" data-page="contato">CONTATO</a>
+      <a href="#sobre" data-page="sobre">SOBRE NÓS</a>
+    </nav>
+  </div>
+
+  <div class="layout">
+    <!-- ===================== Coluna lateral ===================== -->
+    <aside class="sidebar">
+      <img class="sidebar__logo" src="img/logo.png" alt="Kyodo Temaki House">
+      <hr class="sidebar__divider">
+
+      <!-- Lateral: Página inicial -->
+      <section class="sidebar-page" data-page="inicio">
+        <h1 class="title-gold">O Primeiro Rodízio de Temaki de São Paulo</h1>
+        <p>Desde 2014, o temaki é o protagonista do nosso rodízio. Pouco arroz, muito recheio e alga crocante do início ao fim: o sushiman monta na hora e entrega direto a você.</p>
+
+        <div class="price-table">
+          <h2 class="subtitle-gold price-table__title">Festival de Temaki</h2>
+          <div data-tabela-precos="resumo"></div>
+          <p class="text-small text-muted">
+            <span data-total-temakis>36</span> temakis + entradas, sushis e sashimis à vontade. Bebidas e sobremesas à parte.
+          </p>
+        </div>
+
+        <a class="btn btn--primary" href="#cardapio">Ver cardápio com fotos</a>
+        <a class="btn btn--outline" href="#contato">Reservar pelo WhatsApp</a>
+
+        <p class="text-small mt-md">
+          <strong class="text-strong">Hoje:</strong> <span data-horario-hoje></span>
+        </p>
+
+        <div class="ratings">
+          <div class="rating"><strong>4,8</strong><span>Tripadvisor</span></div>
+          <div class="rating"><strong>4,7</strong><span>Google</span></div>
+        </div>
+        <p class="text-small text-muted">Mais de 1.500 avaliações no Google. <a class="text-underline" href="#">Leia as avaliações</a></p>
+      </section>
+
+      <!-- Lateral: Festival -->
+      <section class="sidebar-page" data-page="festival">
+        <h1 class="title-gold title-gold--center">O Festival</h1>
+        <p>Nosso rodízio em que os grandes astros são os temakis.</p>
+
+        <div class="price-table">
+          <div data-tabela-precos="completa"></div>
+          <p class="text-small text-muted">Festival Casal válido [dias a confirmar].</p>
+        </div>
+
+        <h2 class="subtitle-gold">Como funciona</h2>
+        <ol class="steps">
+          <li class="step"><span class="step__number">1</span><p>Peça alguns temakis por vez. São <span data-total-temakis>36</span> sabores.</p></li>
+          <li class="step"><span class="step__number">2</span><p>O sushiman monta na hora e entrega direto a você, para a alga chegar crocante.</p></li>
+          <li class="step"><span class="step__number">3</span><p>Entre os temakis, o chef manda sushis e entradas da casa.</p></li>
+        </ol>
+
+        <h2 class="subtitle-gold">O que está incluído</h2>
+        <p>✔ Temakis, entradas, sushis e sashimis à vontade</p>
+        <p>✔ Fixos: Hot Roll com Cebola Crispy, Kyodo Ball, Niguiri Trufado, Jyo, Uramaki do Chef e Sashimi</p>
+        <p>✘ Bebidas e sobremesas</p>
+        <p>✘ No almoço, os temakis Kyodo Hot e Kyodo ficam fora</p>
+
+        <h2 class="subtitle-gold">Crianças e veganos</h2>
+        <p>Até 4 anos, cortesia. De 5 a 9 anos, meio Festival. Há menu vegano.</p>
+
+        <a class="btn btn--primary btn--spaced" href="#cardapio">Ver os <span data-total-temakis>36</span> temakis</a>
+        <p class="text-small text-muted">Atualizado em: nov. 2026</p>
+      </section>
+
+      <!-- Lateral: Cardápio -->
+      <section class="sidebar-page" data-page="cardapio">
+        <nav class="submenu" aria-label="Seções do cardápio">
+          <a href="#cardapio/festival" data-sub="festival">FESTIVAL E COMBOS</a>
+          <a href="#cardapio/temakis" data-sub="temakis">OS TEMAKIS</a>
+          <a href="#cardapio/entradas" data-sub="entradas">ENTRADAS E PRATOS</a>
+          <a href="#cardapio/bebidas" data-sub="bebidas">BEBIDAS E SOBREMESAS</a>
+        </nav>
+
+        <div data-caixa-categorias>
+          <h2 class="subtitle-gold hide-mobile">Categorias</h2>
+          <div class="category-list" data-lista-categorias></div>
+        </div>
+
+        <div class="hide-mobile">
+          <h2 class="subtitle-gold">Legenda</h2>
+          <p data-legenda-tags></p>
+          <p class="text-small text-muted mt-md">Preços do salão. No delivery, os valores podem ser diferentes por causa das taxas da plataforma.</p>
+          <p class="text-small text-muted mt-sm">Atualizado em: nov. 2026</p>
+        </div>
+      </section>
+
+      <!-- Lateral: Contato -->
+      <section class="sidebar-page" data-page="contato">
+        <h1 class="title-gold">Contato</h1>
+        <p>Reservas e dúvidas por telefone, WhatsApp ou pelo Direct do Instagram <strong class="text-strong">@kyodotemaki</strong>.</p>
+        <a class="btn btn--primary" href="#">Chamar no WhatsApp</a>
+        <a class="btn btn--outline" href="#">Pedir pelo iFood</a>
+      </section>
+
+      <!-- Lateral: Sobre nós -->
+      <section class="sidebar-page" data-page="sobre">
+        <h1 class="title-gold">Sobre nós</h1>
+        <nav class="anchor-list" aria-label="Seções da página Sobre nós">
+          <a href="#sobre/historia">Nossa história</a>
+          <a href="#sobre/como">Como fazemos o temaki</a>
+          <a href="#sobre/quem">Quem faz o Kyodo</a>
+          <a href="#sobre/dizem">O que dizem</a>
+          <a href="#sobre/faq">Perguntas frequentes</a>
+          <a href="#sobre/fale">Fale com a gente</a>
+        </nav>
+      </section>
+
+      <hr class="sidebar__divider">
+      <address class="sidebar__location">
+        <p>Localização:<br>Rua Dep. Emílio Carlos, 796<br>Vila Campesina · Osasco</p>
+      </address>
+      <div class="social-links">
+        <a href="#" title="Instagram" aria-label="Instagram">IG</a>
+        <a href="#" title="Tripadvisor" aria-label="Tripadvisor">TA</a>
+        <a href="#" title="Google" aria-label="Google">G</a>
+      </div>
+    </aside>
+
+    <!-- ===================== Conteúdo principal ===================== -->
+    <main class="content">
+      <nav class="main-nav main-nav--desktop" aria-label="Menu principal">
+        <a href="#inicio" data-page="inicio">PÁGINA INICIAL</a>
+        <a href="#festival" data-page="festival">FESTIVAL</a>
+        <a href="#cardapio" data-page="cardapio">CARDÁPIO</a>
+        <a href="#contato" data-page="contato">CONTATO</a>
+        <a href="#sobre" data-page="sobre">SOBRE NÓS</a>
+      </nav>
+
+      <!-- ========== Página: Início (foto de fundo + novidades) ========== -->
+      <section class="page" data-page="inicio">
+        <div class="news-card">
+          <h2 class="news-card__title">Novidades do cardápio</h2>
+          <p>O White Tartufo chegou. Veja também o que saiu e o que mudou neste mês.</p>
+          <a href="#cardapio/temakis">Ver novidades →</a>
+        </div>
+      </section>
+
+      <!-- ========== Página: Festival (apenas foto de fundo) ========== -->
+      <section class="page" data-page="festival"></section>
+
+      <!-- ========== Página: Cardápio ========== -->
+      <section class="page" data-page="cardapio">
+        <div class="panel">
+
+          <!-- Festival e combos -->
+          <div class="subpage" data-sub="festival">
+            <h2 class="panel-title">FESTIVAL E COMBOS</h2>
+
+            <article class="card card--featured">
+              <img class="card__photo" src="img/rodizio.jpg" alt="Rodízio do Festival de Temaki">
+              <div class="card__body">
+                <h3 class="card__title">Festival de Temaki</h3>
+                <p class="card__description"><span data-total-temakis>36</span> temakis + entradas, sushis e sashimis à vontade. Bebidas e sobremesas à parte.</p>
+                <div class="price-table" data-tabela-precos="resumo"></div>
+                <p class="text-small text-muted">No almoço, Kyodo Hot e Kyodo ficam fora. Crianças: até 4 anos cortesia; de 5 a 9 anos, meio Festival.</p>
+              </div>
+            </article>
+
+            <h3 class="menu-section-title">Combos</h3>
+            <div class="combo-grid" data-lista-combos></div>
+          </div>
+
+          <!-- Temakis -->
+          <div class="subpage" data-sub="temakis">
+            <h2 class="panel-title">OS TEMAKIS · <span data-total-temakis>36</span> sabores</h2>
+            <p class="text-muted">Todos no tamanho Kyodo: menos arroz, mais recheio e alga crocante.</p>
+            <div class="menu-changes">
+              <span><strong>Entrou:</strong> White Tartufo (ago. 2026)</span>
+              <span><strong>Saiu:</strong> Salmão Tartufo</span>
+              <span><strong>Mudou:</strong> [itens e preços alterados no mês]</span>
+            </div>
+            <div data-lista-temakis></div>
+          </div>
+
+          <!-- Entradas e pratos -->
+          <div class="subpage" data-sub="entradas">
+            <h2 class="panel-title">ENTRADAS E PRATOS</h2>
+            <p class="text-muted">Do menu à la carte. Todos estão incluídos no Festival.</p>
+            <div class="card-grid menu-grid-spaced" data-lista-entradas></div>
+          </div>
+
+          <!-- Bebidas e sobremesas -->
+          <div class="subpage" data-sub="bebidas">
+            <h2 class="panel-title">BEBIDAS E SOBREMESAS</h2>
+            <p class="text-muted">Não incluídas no Festival.</p>
+            <div class="card-grid menu-grid-spaced" data-lista-bebidas></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== Página: Contato ========== -->
+      <section class="page" data-page="contato">
+        <div class="panel grid-2">
+          <div>
+            <h2 class="panel-title">HORÁRIO DE FUNCIONAMENTO</h2>
+            <div class="hours-table" data-tabela-horarios></div>
+            <p class="text-small text-muted mt-sm">Os mesmos horários do Instagram e do Google. Atualizado em: nov. 2026.</p>
+
+            <h2 class="panel-title panel-title--section">RESERVAS</h2>
+            <p>Por telefone, WhatsApp ou Direct do Instagram <strong class="text-strong">@kyodotemaki</strong>.</p>
+            <p class="text-muted">Telefone e WhatsApp: (11) 93049-9175</p>
+
+            <h2 class="panel-title panel-title--section">DELIVERY</h2>
+            <p>Pelo iFood. [Rappi e 99: confirmar se estão ativos.]</p>
+            <p class="text-small text-muted">No delivery, os preços podem ser diferentes por causa das taxas da plataforma.</p>
+          </div>
+
+          <div>
+            <div class="map-placeholder">
+              <strong>Kyodo Temaki House</strong>
+              Rua Dep. Emílio Carlos, 796<br>Vila Campesina · Osasco<br>
+              <span class="text-small">[mapa do Google incorporado]</span>
+            </div>
+            <a class="btn btn--primary btn--spaced" href="#">Como chegar</a>
+            <img class="contact-photo" src="img/p02.jpg" alt="Salão do Kyodo Temaki House" loading="lazy">
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== Página: Sobre nós ========== -->
+      <section class="page" data-page="sobre">
+        <div class="panel">
+
+          <!-- Nossa história -->
+          <div class="about-hero" id="sobre-historia">
+            <div>
+              <p class="tagline">LUGAR DOS TEMAKIS. LUGAR DOS AMIGOS.</p>
+              <h2 class="about-hero__title">Kyodo quer dizer <em>reunião de amigos</em>. Há 15 anos, é a nossa casa de temaki.</h2>
+              <p>O Kyodo nasceu em 2011, em Osasco, quando o Alê Bispo, então baterista da banda Hori, decidiu transformar a paixão por temaki em negócio. Começou numa garagem, com dois sushimen, e testou formatos até encontrar o seu: o rodízio em que o temaki é o protagonista e o sushi, o complemento. Foi assim que nasceu o primeiro rodízio de temaki de São Paulo.</p>
+            </div>
+            <img class="about-hero__image" src="img/rodizio.jpg" alt="Temakis servidos no rodízio do Kyodo" loading="lazy">
+          </div>
+
+          <ol class="timeline">
+            <li><strong class="timeline__year">2011</strong>O Kyodo abre em Osasco, numa garagem, com dois sushimen.</li>
+            <li><strong class="timeline__year">2014</strong>Nasce o Festival, às terças. O temaki vira o centro do rodízio.</li>
+            <li><strong class="timeline__year">2015</strong>O Dupla Gourmet apresenta o rodízio como nova tendência de temakeria.</li>
+            <li><strong class="timeline__year">2016</strong>Certificado de Excelência do Tripadvisor.</li>
+            <li><strong class="timeline__year">2020</strong>O Alê ensina, na GQ Brasil, a fazer um festival de temaki em casa.</li>
+            <li><strong class="timeline__year">2026</strong>15 anos, completados em 23 de março, e 36 sabores de temaki.</li>
+          </ol>
+
+          <!-- Como fazemos o temaki -->
+          <h3 class="section-title" id="sobre-como">Como fazemos o temaki</h3>
+          <div class="grid-3">
+            <div class="info-card">
+              <strong class="info-card__title">Menos arroz, mais recheio</strong>
+              <p>O temaki é menor que o comum, para o recheio ir do começo ao fim.</p>
+            </div>
+            <div class="info-card">
+              <strong class="info-card__title">Alga crocante</strong>
+              <p>O sushiman monta na hora e entrega o temaki direto ao cliente, para a alga chegar crocante.</p>
+            </div>
+            <div class="info-card">
+              <strong class="info-card__title">Ingredientes</strong>
+              <p>O salmão é servido a 2 °C. [Origem do peixe e dos demais ingredientes: informação a validar com o proprietário.]</p>
+            </div>
+          </div>
+
+          <!-- Quem faz o Kyodo -->
+          <h3 class="section-title" id="sobre-quem">Quem faz o Kyodo</h3>
+          <div class="grid-3">
+            <div class="info-card">
+              <div class="team-card__photo">[Foto do Alê]</div>
+              <strong class="info-card__title">Alê Bispo, fundador</strong>
+              <p>Trocou os palcos pelo balcão em 2011 e conduz a casa até hoje.</p>
+            </div>
+            <div class="info-card">
+              <div class="team-card__photo">[Foto dos sushimen no balcão]</div>
+              <strong class="info-card__title">Nossos sushimen</strong>
+              <p>Estão na casa há cerca de dez anos e montam cada temaki na sua frente. [Nome de cada um.]</p>
+            </div>
+            <div class="info-card">
+              <div class="team-card__photo">[Foto da equipe de salão]</div>
+              <strong class="info-card__title">Equipe de salão</strong>
+              <p>Explica o Festival a quem chega pela primeira vez e sugere temakis conforme o seu gosto. [Nomes.]</p>
+            </div>
+          </div>
+          <p class="text-small text-muted mt-sm">Fotos e nomes publicados com autorização de uso de imagem.</p>
+
+          <!-- O que dizem -->
+          <h3 class="section-title" id="sobre-dizem">O que dizem</h3>
+          <div class="grid-2">
+            <div>
+              <blockquote class="quote">
+                <p>“O Kyodo é inovador, surpreendente e acima de tudo delicioso. Simplesmente os melhores temakis de SP.”</p>
+                <cite>Dupla Gourmet, blog de gastronomia</cite>
+              </blockquote>
+              <blockquote class="quote">
+                <p>“O Kyodo é uma opção excelente, bom preço e equipe super amigável.”</p>
+                <cite>Gourmet San, blog especialista em culinária japonesa</cite>
+              </blockquote>
+            </div>
+            <div>
+              <div class="ratings">
+                <div class="rating"><strong>4,8</strong><span>Tripadvisor · 360 avaliações</span></div>
+                <div class="rating"><strong>4,7</strong><span>Google · mais de 1.500 avaliações</span></div>
+              </div>
+              <p class="text-small text-muted">Notas atualizadas em nov. 2026. <a class="text-underline" href="#">Leia as avaliações</a></p>
+            </div>
+          </div>
+
+          <!-- Perguntas frequentes -->
+          <h3 class="section-title" id="sobre-faq">Perguntas frequentes</h3>
+          <div class="faq grid-2">
+            <div>
+              <details open>
+                <summary>Como funciona o Festival?</summary>
+                <p>Você pede os temakis aos poucos e o sushiman prepara na hora. Entradas, sushis e sashimis estão incluídos; bebidas e sobremesas, não.</p>
+              </details>
+              <details>
+                <summary>Quanto custa o Festival?</summary>
+                <p><span data-preco="almoco"></span> no almoço (seg. a sex.), <span data-preco="jantar"></span> no jantar, aos sábados e feriados e <span data-preco="casal"></span> para casal.</p>
+              </details>
+              <details>
+                <summary>Tem opção vegana?</summary>
+                <p>Sim: menu vegano no Festival, quatro temakis veganos e o combo Seleção Futuro.</p>
+              </details>
+              <details>
+                <summary>Criança paga?</summary>
+                <p>Até 4 anos, não. De 5 a 9 anos, paga meio Festival.</p>
+              </details>
+            </div>
+            <div>
+              <details>
+                <summary>Um temaki que eu gostava saiu do cardápio?</summary>
+                <p>O cardápio muda ao longo do ano. No quadro “O que mudou no cardápio”, você vê o que entrou e o que saiu.</p>
+              </details>
+              <details>
+                <summary>Posso reservar?</summary>
+                <p>Sim, por telefone, WhatsApp ou Instagram.</p>
+              </details>
+              <details>
+                <summary>Tem delivery?</summary>
+                <p>Sim, pelo iFood. Os preços podem variar por causa das taxas da plataforma.</p>
+              </details>
+              <details>
+                <summary>Até que horas posso pedir?</summary>
+                <p>[Horário do último pedido a definir com o proprietário.]</p>
+              </details>
+            </div>
+          </div>
+
+          <!-- Fale com a gente (formulário de demonstração) -->
+          <h3 class="section-title" id="sobre-fale">Fale com a gente</h3>
+          <form class="grid-2" data-form-contato>
+            <div>
+              <label class="sr-only" for="contato-nome">Nome</label>
+              <input id="contato-nome" name="nome" placeholder="Nome *" autocomplete="name" required>
+
+              <label class="sr-only" for="contato-email">E-mail</label>
+              <input id="contato-email" name="email" type="email" placeholder="E-mail *" autocomplete="email" required>
+
+              <label class="sr-only" for="contato-mensagem">Mensagem</label>
+              <textarea id="contato-mensagem" name="mensagem" rows="3" placeholder="Depoimento, sugestão ou reclamação" required></textarea>
+
+              <button class="btn btn--primary btn--inline" type="submit">Enviar</button>
+              <p class="form-feedback" data-form-confirmacao role="status" hidden>Mensagem recebida (demonstração). Respondemos em até [2] dias úteis.</p>
+            </div>
+            <div>
+              <label class="consent">
+                <input type="checkbox" name="consentimento" required>
+                Autorizo o Kyodo a usar meus dados para responder a esta mensagem (LGPD).
+              </label>
+              <p class="text-small text-muted mt-md">Respondemos em até [2] dias úteis. Cada mensagem é registrada e ajuda a melhorar o atendimento.</p>
+              <p class="text-small text-muted mt-md">Prefere falar agora? <a class="text-underline" href="#contato">Chame no WhatsApp</a>.</p>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Botão flutuante do WhatsApp -->
+  <a class="whatsapp-fab" href="#contato" title="WhatsApp" aria-label="Falar pelo WhatsApp">WA</a>
+
+  <!-- Aviso de protótipo acadêmico -->
+  <div class="demo-banner" data-faixa-aviso role="note">
+    <strong>Protótipo acadêmico</strong> · Proposta da Agência Kamaleão para o site do Kyodo Temaki House (TCC, 2026). Mantém a estrutura do site atual. Preços “R$ 00,00” e informações entre colchetes dependem de confirmação do proprietário.
+    <button class="demo-banner__close" type="button" data-fechar aria-label="Fechar aviso">×</button>
+  </div>
+</body>
+</html>
