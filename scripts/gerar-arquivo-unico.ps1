@@ -59,10 +59,11 @@ $js = $js.Replace('</script', '<\/script')
 $html = $html.Replace('</body>', "<script>`n$js</script>`n</body>")
 
 # ---------- Imagens usadas direto no HTML ----------
-$html = [regex]::Replace($html, 'src="img/([^"]+)"', {
+$html = [regex]::Replace($html, '(src|href)="img/([^"]+)"', {
     param($m)
-    $nome = $m.Groups[1].Value
-    if ($imagens.ContainsKey($nome)) { "src=`"$($imagens[$nome])`"" } else { $m.Value }
+    $atributo = $m.Groups[1].Value
+    $nome = $m.Groups[2].Value
+    if ($imagens.ContainsKey($nome)) { "$atributo=`"$($imagens[$nome])`"" } else { $m.Value }
   })
 
 # ---------- Salvar ----------

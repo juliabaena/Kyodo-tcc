@@ -164,6 +164,10 @@ O total “36 sabores” conta todos os temakis dos dados. A contagem de cada ca
 
 Em `js/data/horarios.js`. A tabela da página Contato e o “Hoje” da página inicial usam os mesmos dados.
 
+### Prévia do link ao compartilhar
+
+As tags `og:` no `<head>` do `index.html` definem o cartão que aparece quando o link é colado no WhatsApp, no Instagram ou no LinkedIn: título, frase e a imagem `img/og-image.jpg`. As URLs ali são **completas** (`https://juliabaena.github.io/Kyodo-tcc/...`). Se o endereço do site mudar, troque as duas. O WhatsApp guarda a prévia antiga por um tempo, então a nova pode demorar a aparecer.
+
 ### Mudar cores ou fontes
 
 Em `css/variables.css`.
@@ -188,6 +192,8 @@ Coloque os arquivos abaixo em `img/` (o nome precisa ser exatamente este, com le
 | Fundos das páginas  | `bg_home.jpg`, `bg_festival.jpg`, `bg_cardapio.jpg`, `bg_contato.jpg`, `bg_sobre.jpg` |
 | Festival e salão    | `rodizio.jpg`, `p02.jpg` |
 | Fundador            | `ale.jpg` |
+| Ícone da aba e do celular | `favicon.png` (64×64), `apple-touch-icon.png` (180×180) |
+| Prévia do link (WhatsApp etc.) | `og-image.jpg` (1200×630) |
 | Temakis             | `chipotle.jpg`, `kyodo_ebi.jpg`, `ebi_firesauce.jpg`, `ebi_ponzu.jpg`, `kyodo_grill.jpg`, `salmon_arab.jpg`, `kyodo_hot.jpg`, `spicy_candy.jpg`, `salmon_roast.jpg`, `fit_poke.jpg`, `salmon_cream.jpg`, `salmon_mix.jpg`, `salmon_shimeji.jpg`, `california.jpg`, `kyodo_croc.jpg`, `shimeji_crispy.jpg`, `shimeji.jpg`, `tofu_chef.jpg` |
 | Entradas e sobremesas | `hot_roll.jpg`, `sunomono.jpg`, `kyodo_ball.jpg`, `pudim.jpg` |
 
