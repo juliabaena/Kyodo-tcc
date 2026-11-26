@@ -38,11 +38,6 @@ KYODO.render = (function () {
       </article>`;
   }
 
-  /** Card tracejado "+ N itens", com texto confiável (definido nos dados). */
-  function cardComplementarHtml(textoHtml) {
-    return `<div class="card card--more">${textoHtml}</div>`;
-  }
-
   function linhaPrecoHtml(linha) {
     const classe = linha.destaque ? 'price-table__row price-table__row--highlight' : 'price-table__row';
     const valor = formatarPreco(KYODO.festival.precos[linha.preco]);
@@ -73,9 +68,24 @@ KYODO.render = (function () {
 
   /* ---------- Cardápio ---------- */
 
+  /** Itens que aparecem no site (ver `mostrarItensSemFoto` em config.js). */
+  function itensVisiveis(itens) {
+    return KYODO.config.mostrarItensSemFoto ? itens : itens.filter((item) => item.foto);
+  }
+
+  /** Categorias de temaki com os itens visíveis; categorias vazias ficam de fora. */
+  function categoriasVisiveis() {
+    return KYODO.cardapio.temakis
+      .map((categoria) => ({ ...categoria, itens: itensVisiveis(categoria.itens) }))
+      .filter((categoria) => categoria.itens.length > 0);
+  }
+
+  function gradeHtml(itens) {
+    return itensVisiveis(itens).map(cardHtml).join('');
+  }
+
   function combos() {
-    const container = document.querySelector('[data-lista-combos]');
-    container.innerHTML = KYODO.cardapio.combos.map(cardHtml).join('');
+    document.querySelector('[data-lista-combos]').innerHTML = gradeHtml(KYODO.cardapio.combos);
   }
 
   function secaoDeTemakisHtml(categoria) {
@@ -86,12 +96,12 @@ KYODO.render = (function () {
 
   function temakis() {
     const container = document.querySelector('[data-lista-temakis]');
-    container.innerHTML = KYODO.cardapio.temakis.map(secaoDeTemakisHtml).join('');
+    container.innerHTML = categoriasVisiveis().map(secaoDeTemakisHtml).join('');
   }
 
   function categorias() {
     const container = document.querySelector('[data-lista-categorias]');
-    container.innerHTML = KYODO.cardapio.temakis
+    container.innerHTML = categoriasVisiveis()
       .map(
         (categoria) => `
         <button type="button" class="category-list__item" data-categoria="${categoria.id}">
@@ -102,14 +112,11 @@ KYODO.render = (function () {
   }
 
   function entradas() {
-    const container = document.querySelector('[data-lista-entradas]');
-    container.innerHTML = KYODO.cardapio.entradas.map(cardHtml).join('');
+    document.querySelector('[data-lista-entradas]').innerHTML = gradeHtml(KYODO.cardapio.entradas);
   }
 
   function bebidas() {
-    const { itens, textoComplementar } = KYODO.cardapio.bebidas;
-    const container = document.querySelector('[data-lista-bebidas]');
-    container.innerHTML = itens.map(cardHtml).join('') + cardComplementarHtml(textoComplementar);
+    document.querySelector('[data-lista-bebidas]').innerHTML = gradeHtml(KYODO.cardapio.bebidas);
   }
 
   function legendaDeTags() {

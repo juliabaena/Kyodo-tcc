@@ -45,13 +45,19 @@ KYODO.interacoes = (function () {
     imagem.replaceWith(aviso);
   }
 
+  /**
+   * Deve rodar ANTES de o cardápio ser montado, para o "ouvinte" de erro
+   * já estar ativo quando as fotos começarem a carregar.
+   */
   function iniciarFotosAusentes() {
-    // Imagens que já falharam antes deste script rodar
-    document.querySelectorAll('img').forEach((imagem) => {
+    // Imagens normais (não "lazy") que já falharam antes deste script rodar.
+    // As "lazy" ficam de fora: alguns navegadores (ex.: Safari) as marcam como
+    // "completas" antes de carregar, o que faria fotos boas virarem aviso.
+    document.querySelectorAll('img:not([loading="lazy"])').forEach((imagem) => {
       if (imagem.complete && imagem.naturalWidth === 0) substituirFotoAusente(imagem);
     });
 
-    // Imagens que falharem depois (o evento "error" não sobe, por isso a captura)
+    // Imagens que falharem de verdade depois (o evento "error" não sobe, por isso a captura)
     document.addEventListener(
       'error',
       (evento) => {
@@ -69,11 +75,10 @@ KYODO.interacoes = (function () {
   }
 
   function iniciar() {
-    iniciarFotosAusentes();
     iniciarListaDeCategorias();
     iniciarFormularioDeContato();
     iniciarFaixaDeAviso();
   }
 
-  return { iniciar };
+  return { iniciarFotosAusentes, iniciar };
 })();

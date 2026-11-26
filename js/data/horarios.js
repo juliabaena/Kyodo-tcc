@@ -7,7 +7,8 @@
 
   const DIA_UTIL = '12h às 15h e 18h30 às 22h';
   const SABADO = '12h às 22h';
-  const DOMINGO = '[a confirmar]';
+  // Site atual: "somente delivery"; Instagram: salão fechado. As duas informações batem assim:
+  const DOMINGO = 'Salão fechado · só delivery';
 
   const DOMINGO_INDICE = 0; // Date.getDay(): 0 = domingo
   const SABADO_INDICE = 6;
@@ -17,8 +18,8 @@
       { dias: 'Segunda a sexta', horario: DIA_UTIL },
       { dias: 'Sábado', horario: SABADO },
       { dias: 'Domingo', horario: DOMINGO },
-      { dias: 'Feriados', horario: '[a confirmar]' },
-      { dias: 'Último pedido', horario: '[a definir]' },
+      { dias: 'Feriados', horario: 'Consulte pelo WhatsApp' },
+      { dias: 'Delivery', horario: 'Todos os dias' },
     ],
 
     /**

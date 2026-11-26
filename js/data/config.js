@@ -10,4 +10,10 @@ KYODO.config = {
 
   /** Texto exibido quando o preço ainda não foi confirmado pelo proprietário. */
   precoPendente: 'R$ 00,00',
+
+  /**
+   * false = o cardápio mostra só os itens que têm foto (foto diferente de null).
+   * Os itens sem foto continuam nos dados e voltam a aparecer quando ganharem foto.
+   */
+  mostrarItensSemFoto: false,
 };

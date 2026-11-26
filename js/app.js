@@ -5,6 +5,7 @@
 (function () {
   'use strict';
 
+  KYODO.interacoes.iniciarFotosAusentes(); // antes de montar o cardápio
   KYODO.render.tudo();
   KYODO.interacoes.iniciar();
   KYODO.router.iniciar();

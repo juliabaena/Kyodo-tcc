@@ -156,7 +156,9 @@ Em `js/data/cardapio.js`, dentro da categoria:
 },
 ```
 
-Os temakis, preços e categorias seguem o site atual (kyodotemaki.com.br/temakis). A contagem de cada categoria e o total geral (hoje, 36) são calculados a partir da lista. Basta adicionar ou remover um item.
+Os temakis, o menu à la carte e as bebidas seguem o site atual (kyodotemaki.com.br), e os combos seguem o Quadro 4 do TCC. Os dados têm **todos** os itens, inclusive os 36 temakis, mas o site **só mostra os que têm foto**. Para um item aparecer, envie a foto para `img/` e troque `foto: null` pelo nome do arquivo. Para mostrar todos, mesmo sem foto, mude `mostrarItensSemFoto` para `true` em `js/data/config.js`.
+
+O total “36 sabores” conta todos os temakis dos dados. A contagem de cada categoria conta só os que aparecem no site.
 
 ### Mudar horários
 
@@ -185,6 +187,7 @@ Coloque os arquivos abaixo em `img/` (o nome precisa ser exatamente este, com le
 | Logo                | `logo.png` |
 | Fundos das páginas  | `bg_home.jpg`, `bg_festival.jpg`, `bg_cardapio.jpg`, `bg_contato.jpg`, `bg_sobre.jpg` |
 | Festival e salão    | `rodizio.jpg`, `p02.jpg` |
+| Fundador            | `ale.jpg` |
 | Temakis             | `chipotle.jpg`, `kyodo_ebi.jpg`, `ebi_firesauce.jpg`, `ebi_ponzu.jpg`, `kyodo_grill.jpg`, `salmon_arab.jpg`, `kyodo_hot.jpg`, `spicy_candy.jpg`, `salmon_roast.jpg`, `fit_poke.jpg`, `salmon_cream.jpg`, `salmon_mix.jpg`, `salmon_shimeji.jpg`, `california.jpg`, `kyodo_croc.jpg`, `shimeji_crispy.jpg`, `shimeji.jpg`, `tofu_chef.jpg` |
 | Entradas e sobremesas | `hot_roll.jpg`, `sunomono.jpg`, `kyodo_ball.jpg`, `pudim.jpg` |
 
@@ -201,18 +204,13 @@ Coloque os arquivos abaixo em `img/` (o nome precisa ser exatamente este, com le
 
 ## Pendências com o proprietário
 
-Itens marcados no site com `R$ 00,00` ou entre colchetes `[ ]`:
+O site não tem mais textos provisórios. Falta, para a versão final:
 
-- [ ] Preço avulso do Pudim na Lata e demais bebidas e sobremesas.
-- [ ] Horário de domingo, feriados e do último pedido.
-- [ ] Dias de validade do Festival Casal.
-- [ ] Rappi e 99: confirmar se estão ativos.
-- [ ] Origem do peixe e dos ingredientes.
-- [ ] Nomes e fotos da equipe (com autorização de uso de imagem).
-- [ ] Prazo de resposta do formulário.
-- [ ] Itens e preços alterados no mês (quadro “O que mudou”).
-- [ ] Fotos dos pratos marcados como “Foto em produção”.
-- [ ] Links reais: WhatsApp, iFood, Instagram, Tripadvisor, Google e mapa.
+- [ ] Fotos dos itens escondidos: 18 temakis, 6 itens à la carte, Kyodo Singles e as bebidas.
+- [ ] Confirmar o horário de feriados (hoje: “Consulte pelo WhatsApp”).
+- [ ] Origem do peixe e dos ingredientes, só se confirmada pelo proprietário.
+- [ ] Fotos e nomes da equipe, só com autorização de uso de imagem.
+- [ ] Links diretos do iFood e do Tripadvisor (hoje: telefone do delivery e busca no Google).
 
 ## Tecnologias
 

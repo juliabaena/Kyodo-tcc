@@ -1,6 +1,8 @@
 /**
  * Cardápio do Kyodo Temaki House.
- * Temakis e menu à la carte conferidos com kyodotemaki.com.br/temakis (nov. 2026).
+ * Temakis, menu à la carte e bebidas conferidos com kyodotemaki.com.br (nov. 2026);
+ * combos conforme o Quadro 4 do TCC.
+ * Itens com foto: null ficam escondidos no site (ver mostrarItensSemFoto em config.js).
  *
  * Formato de cada item:
  *   nome      {string}               nome exibido no card
@@ -243,12 +245,36 @@
       { nome: 'Sunomono', preco: 9, descricao: 'Salada de pepino agridoce', foto: 'sunomono.jpg' },
       { nome: 'Misoshiro', preco: 9, descricao: 'Sopa de missô', foto: null },
       { nome: 'Shimeji', preco: 34, descricao: 'Porção de shimeji', foto: null },
-      { nome: 'Kyodo Ball', preco: '—', descricao: 'Item do Festival e do Menu do Presidente', foto: 'kyodo_ball.jpg' },
+      {
+        nome: 'Kyodo Ball',
+        preco: 'Incluso no Festival',
+        descricao: 'Servido no Festival e no combo Menu do Presidente',
+        foto: 'kyodo_ball.jpg',
+      },
     ],
 
-    bebidas: {
-      itens: [{ nome: 'Pudim na Lata', preco: null, descricao: 'Sobremesa do Menu do Presidente.', foto: 'pudim.jpg' }],
-      textoComplementar: '+ demais bebidas e sobremesas,<br>conforme o cardápio vigente',
-    },
+    /** Bebidas e sobremesas, como no site atual (kyodotemaki.com.br/bebidas). */
+    bebidas: [
+      { nome: 'Pudim na Lata', preco: 22, descricao: 'Pudim artesanal na lata', foto: 'pudim.jpg' },
+      { nome: 'Kyodo Singles', preco: 19, descricao: 'Tartufo / tartufo bianco', foto: null },
+      { nome: 'Água 300 ml', preco: 7.9, descricao: '', foto: null },
+      { nome: 'Coca-Cola 250 ml', preco: 8.9, descricao: '', foto: null },
+      { nome: 'Coca-Cola sem Açúcar 250 ml', preco: 8.9, descricao: '', foto: null },
+      { nome: 'Fanta Guaraná 350 ml', preco: 8.9, descricao: '', foto: null },
+      { nome: 'Fanta Laranja 310 ml', preco: 8.9, descricao: '', foto: null },
+      { nome: 'Sprite 300 ml', preco: 8.9, descricao: '', foto: null },
+      { nome: 'Schweppes Citrus 250 ml', preco: 11.9, descricao: '', foto: null },
+      { nome: 'Schweppes Tônica 250 ml', preco: 9.9, descricao: '', foto: null },
+      { nome: 'Tasty Coke', preco: 19.9, descricao: 'Coca-Cola com sabor: morango ou maracujá', foto: null },
+      { nome: 'Kyodo Lemonade', preco: 14.9, descricao: 'Limonada da casa adoçada com manga', foto: null },
+      { nome: 'Tangemora', preco: 16.9, descricao: 'Suco de tangerina adoçado com morango', foto: null },
+      { nome: 'Monster Energy', preco: 19.9, descricao: '', foto: null },
+      { nome: 'Bancha', preco: 8, descricao: '', foto: null },
+      { nome: 'Nespresso', preco: 8, descricao: '', foto: null },
+      { nome: 'Tanqueray Gin Tônica', preco: 35, descricao: '', foto: null },
+      { nome: 'Aperol Spritz', preco: 30, descricao: '', foto: null },
+      { nome: 'Saquê Nacional (dose)', preco: 30, descricao: '', foto: null },
+      { nome: 'Eisenbahn', preco: 14.9, descricao: '', foto: null },
+    ],
   };
 })();
