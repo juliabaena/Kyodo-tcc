@@ -58,29 +58,18 @@
       },
     ],
 
-    /** Os 36 temakis, agrupados nas mesmas categorias do site atual. */
+    /**
+     * Os 36 temakis. Os que têm foto: null ainda não têm foto e ficam escondidos;
+     * voltam a aparecer quando `foto` receber o nome do arquivo em img/.
+     * As abas "Mais pedidos" e "Atum" do site atual ficariam com um sabor só,
+     * por isso os sabores delas estão em "Especiais" (e o Camarão Chipotle em "Camarão").
+     */
     temakis: [
-      {
-        id: 'mais',
-        titulo: 'Mais pedidos',
-        itens: [
-          { nome: 'Chipotle', preco: 31, descricao: 'Peixe empanado + chipotle + cebolinha + philadelphia', foto: 'chipotle.jpg' },
-          {
-            nome: 'White Tartufo',
-            preco: 35,
-            descricao: 'Tilápia fresca + azeite trufado + lascas de limão siciliano',
-            foto: 'white_tartufo.jpg', fotoIlustrativa: true,
-            tags: ['novo'],
-          },
-          { nome: 'Camarão Chipotle', preco: 36, descricao: 'Camarão empanado + chipotle', foto: 'camarao_chipotle.jpg', fotoIlustrativa: true },
-          { nome: 'Tuna Cream', preco: 30, descricao: 'Atum + philadelphia + cebolinha', foto: 'tuna_cream.jpg', fotoIlustrativa: true },
-          { nome: 'Tmac Fish', preco: 33, descricao: 'Peixe empanado + molho tártaro', foto: 'tmac_fish.jpg', fotoIlustrativa: true },
-        ],
-      },
       {
         id: 'camarao',
         titulo: 'Camarão',
         itens: [
+          { nome: 'Camarão Chipotle', preco: 36, descricao: 'Camarão empanado + chipotle', foto: null },
           {
             nome: 'Kyodo Ebi',
             preco: 35,
@@ -92,17 +81,21 @@
         ],
       },
       {
-        id: 'atum',
-        titulo: 'Atum',
-        itens: [
-          { nome: 'Kyodo Tuna', preco: 32, descricao: 'Atum + caviar de wasabi', foto: 'kyodo_tuna.jpg', fotoIlustrativa: true },
-          { nome: 'Tuna Roast', preco: 31, descricao: 'Atum 50% no maçarico + molho de laranja + gergelim', foto: 'tuna_roast.jpg' },
-        ],
-      },
-      {
         id: 'especiais',
         titulo: 'Especiais',
         itens: [
+          { nome: 'Chipotle', preco: 31, descricao: 'Peixe empanado + chipotle + cebolinha + philadelphia', foto: 'chipotle.jpg' },
+          { nome: 'Tuna Roast', preco: 31, descricao: 'Atum 50% no maçarico + molho de laranja + gergelim', foto: 'tuna_roast.jpg' },
+          { nome: 'Kyodo Tuna', preco: 32, descricao: 'Atum + caviar de wasabi', foto: null },
+          { nome: 'Tuna Cream', preco: 30, descricao: 'Atum + philadelphia + cebolinha', foto: null },
+          {
+            nome: 'White Tartufo',
+            preco: 35,
+            descricao: 'Tilápia fresca + azeite trufado + lascas de limão siciliano',
+            foto: null,
+            tags: ['novo'],
+          },
+          { nome: 'Tmac Fish', preco: 33, descricao: 'Peixe empanado + molho tártaro', foto: null },
           { nome: 'Kyodo Sea', preco: 28, descricao: 'Peixe empanado + sour cream', foto: 'kyodo_sea.jpg' },
           {
             nome: 'Salmon Arab',
@@ -150,8 +143,8 @@
             foto: 'fit_poke.jpg',
             tags: ['sem-arroz'],
           },
-          { nome: 'Kyodo White', preco: 27, descricao: 'Peixe branco + temperos kyodo', foto: 'kyodo_white.jpg', fotoIlustrativa: true },
-          { nome: 'Kyodo Crab', preco: 27, descricao: 'Kani + sour cream + alho frito + flor de sal', foto: 'kyodo_crab.jpg', fotoIlustrativa: true },
+          { nome: 'Kyodo White', preco: 27, descricao: 'Peixe branco + temperos kyodo', foto: null },
+          { nome: 'Kyodo Crab', preco: 27, descricao: 'Kani + sour cream + alho frito + flor de sal', foto: null },
           {
             nome: 'Kyodo Hot',
             preco: 35,
@@ -163,7 +156,7 @@
             nome: 'Kyodo',
             preco: 34,
             descricao: 'Salmão + cebolinha + philadelphia + nachos',
-            foto: 'kyodo.jpg', fotoIlustrativa: true,
+            foto: null,
             tags: ['fora-almoco'],
           },
         ],
@@ -172,21 +165,21 @@
         id: 'classicos',
         titulo: 'Clássicos',
         itens: [
-          { nome: 'Salmon', preco: 27, descricao: 'Salmão + cebolinha', foto: 'salmon.jpg', fotoIlustrativa: true },
+          { nome: 'Salmon', preco: 27, descricao: 'Salmão + cebolinha', foto: null },
           { nome: 'Salmon Cream', preco: 28, descricao: 'Salmão + cebolinha + philadelphia', foto: 'salmon_cream.jpg' },
-          { nome: 'Salmon Maionese', preco: 28, descricao: 'Salmão + cebolinha + maionese', foto: 'salmon_maionese.jpg', fotoIlustrativa: true },
-          { nome: 'Kyodo Skin', preco: 27, descricao: 'Salmão skin + philadelphia + tarê kyodo', foto: 'kyodo_skin.jpg', fotoIlustrativa: true },
+          { nome: 'Salmon Maionese', preco: 28, descricao: 'Salmão + cebolinha + maionese', foto: null },
+          { nome: 'Kyodo Skin', preco: 27, descricao: 'Salmão skin + philadelphia + tarê kyodo', foto: null },
           {
             nome: 'White Shimeji',
             preco: 28,
             descricao: 'Peixe branco + shimeji + cebolinha + philadelphia + tarê kyodo',
-            foto: 'white_shimeji.jpg', fotoIlustrativa: true,
+            foto: null,
           },
           {
             nome: 'Salmon Grill',
             preco: 27,
             descricao: 'Salmão grelhado + cebolinha + philadelphia + tarê kyodo',
-            foto: 'salmon_grill.jpg', fotoIlustrativa: true,
+            foto: null,
           },
           {
             nome: 'Salmon Mix',

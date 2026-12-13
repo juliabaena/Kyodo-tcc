@@ -1,6 +1,6 @@
 # Fotos dos 13 temakis que faltam
 
-O site já está pronto para receber estas fotos. **É só salvar cada foto em `img/` com o nome exato da tabela** e enviar para o GitHub: a foto aparece sozinha no lugar da ilustração.
+O site já está pronto para receber estas fotos. Hoje esses 13 ficam **escondidos** no site. Quando tiver a foto: salve em `img/` com o nome exato da tabela e, em `js/data/cardapio.js`, troque `foto: null` daquele temaki pelo nome do arquivo (por exemplo, `foto: 'kyodo.jpg'`). Foto gerada por IA também leva `fotoIlustrativa: true`.
 
 ## O jeito que fica mais parecido com as fotos do Kyodo
 
@@ -49,7 +49,7 @@ Salmon Chef, Salmon Gourmet, Tuna Roast, Kyodo Sea e Squid já têm **foto real*
 | Kyodo Skin | `kyodo_skin.jpg` | `kyodo_grill.jpg` | pele de salmão grelhada e crocante com cream cheese e molho tarê brilhante |
 
 ## Etiqueta "Imagem ilustrativa"
-Imagem gerada por IA **não é o prato real**. Por isso, esses 13 temakis já estão marcados com `fotoIlustrativa: true` em `js/data/cardapio.js` e aparecem com a etiqueta **"Imagem ilustrativa"**. Isso protege em dois pontos:
+Imagem gerada por IA **não é o prato real**. Por isso, ao colocar uma foto gerada por IA, acrescente `fotoIlustrativa: true` ao temaki em `js/data/cardapio.js`: ele aparece com a etiqueta **"Imagem ilustrativa"**. Isso protege em dois pontos:
 - **Lei:** o Código de Defesa do Consumidor proíbe propaganda que leve o cliente a erro.
 - **TCC:** o trabalho diz que as fotos vêm do acervo do Kyodo e que os itens que faltam serão fotografados (10.3.1.5). Na banca: *"são imagens ilustrativas do protótipo, a serem trocadas pelas fotos da sessão prevista no plano"*.
 

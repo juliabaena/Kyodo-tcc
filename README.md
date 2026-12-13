@@ -160,10 +160,10 @@ Em `js/data/cardapio.js`, dentro da categoria:
 Os temakis, o menu à la carte e as bebidas seguem o site atual (kyodotemaki.com.br), e os combos seguem o Quadro 4 do TCC. Os dados têm **todos** os itens. No cardápio:
 
 - **Fotos que faltam:** o guia [`docs/fotos-dos-temakis.md`](docs/fotos-dos-temakis.md) lista os 13 temakis, o nome de arquivo de cada foto e um prompt pronto para gerar imagens no mesmo estilo. Foto gerada por IA leva `fotoIlustrativa: true` e aparece com a etiqueta "Imagem ilustrativa".
-- **Temakis:** aparecem os **36**. Os que ainda não têm foto ganham uma **ilustração** feita pelo código (`js/ilustracoes.js`), com a etiqueta "Ilustração". O desenho é montado a partir da descrição: o recheio define a cor (salmão, atum, camarão…) e os outros ingredientes viram detalhes (cebolinha, cream cheese, nachos, gergelim, molhos). Para desligar, mude `ilustrarTemakisSemFoto` para `false` em `js/data/config.js`.
+- **Temakis:** aparecem só os **23** que têm foto; os 13 sem foto estão nos dados com `foto: null` e ficam escondidos. As abas "Mais pedidos" e "Atum" do site atual ficariam com um sabor só, então os sabores delas foram para "Especiais" (e o Camarão Chipotle para "Camarão"). Se quiser mostrar os 36 com uma **ilustração** feita pelo código (`js/ilustracoes.js`) no lugar da foto, mude `ilustrarTemakisSemFoto` para `true` em `js/data/config.js`.
 - **Combos, entradas e bebidas:** só aparecem os que têm foto. Para mostrar todos, mude `mostrarItensSemFoto` para `true`.
 
-Quando chegar uma foto, envie-a para `img/` e troque `foto: null` pelo nome do arquivo: a foto substitui a ilustração.
+Quando chegar uma foto, envie-a para `img/` e troque `foto: null` pelo nome do arquivo (o nome está no guia de fotos): o item volta a aparecer.
 
 O total “36 sabores” conta todos os temakis dos dados. A contagem de cada categoria conta só os que aparecem no site.
 
@@ -219,7 +219,7 @@ Coloque os arquivos abaixo em `img/` (o nome precisa ser exatamente este, com le
 
 O site não tem mais textos provisórios. Falta, para a versão final:
 
-- [ ] Fotos dos 13 temakis que hoje aparecem com ilustração (Salmon Chef, Salmon Gourmet, Tuna Roast, Kyodo Sea e Squid já têm foto real, tirada dos vídeos do Instagram).
+- [ ] Fotos dos 13 temakis que hoje ficam escondidos por falta de foto (Salmon Chef, Salmon Gourmet, Tuna Roast, Kyodo Sea e Squid já têm foto real, tirada dos vídeos do Instagram).
 - [ ] Fotos dos itens escondidos: 6 itens à la carte, Kyodo Singles e as bebidas.
 - [ ] Confirmar o horário de feriados (hoje: “Consulte pelo WhatsApp”).
 - [ ] Origem do peixe e dos ingredientes, só se confirmada pelo proprietário.
