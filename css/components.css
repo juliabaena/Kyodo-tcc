@@ -125,6 +125,25 @@
   font-size: 10.5px;
 }
 
+/* ---------- Selo "Aberto agora / Fechado agora" ---------- */
+
+.status-aberto {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: #3a3a3a;
+  color: var(--color-muted);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.status-aberto--aberto {
+  background: #1f4d2a;
+  color: #b9f0c6;
+}
+
 /* ---------- Redes sociais ---------- */
 
 .social-links {
@@ -137,13 +156,22 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
-  border: 2px solid #ddd;
-  border-radius: 7px;
+  width: 36px;
+  height: 36px;
+  border: 1px solid #555;
+  border-radius: 50%;
   color: #ddd;
-  font-size: 10.5px;
-  font-weight: 700;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.social-links a:hover {
+  border-color: var(--color-gold);
+  color: var(--color-gold);
+}
+
+.social-links svg {
+  width: 18px;
+  height: 18px;
 }
 
 /* ---------- Submenu do cardápio ---------- */
@@ -301,6 +329,48 @@
   font-size: 12px;
 }
 
+/* Foto com a etiqueta "Imagem ilustrativa" (fotoIlustrativa: true em cardapio.js) */
+.card__photo--com-selo {
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+}
+
+.card__photo--com-selo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+}
+
+/* Ilustração de temaki sem foto (gerada por js/ilustracoes.js) */
+.card__photo--ilustracao {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 40%, #3a3a3a, #202020 70%);
+}
+
+.card__photo--ilustracao svg {
+  width: 100%;
+  height: 100%;
+}
+
+.card__selo {
+  position: absolute;
+  bottom: 6px;
+  left: 6px;
+  padding: 2px 7px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.65);
+  color: #ddd;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
 /* Quadro que substitui uma foto que não carregou (ver js/interacoes.js) */
 .photo-missing {
   display: flex;
@@ -428,6 +498,11 @@
 
 .demo-banner strong {
   color: var(--color-red);
+}
+
+/* No computador aparece o texto longo; no celular, o curto (ver responsive.css) */
+.demo-banner__curto {
+  display: none;
 }
 
 .demo-banner__close {

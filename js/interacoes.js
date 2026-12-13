@@ -39,6 +39,16 @@ KYODO.interacoes = (function () {
    * mantendo as classes (e o tamanho) da imagem original.
    */
   function substituirFotoAusente(imagem) {
+    // Temaki cuja foto ainda não está em img/: mostra a ilustração no lugar
+    if (imagem.dataset.ilustrar) {
+      const ilustracao = KYODO.render.ilustracaoDoTemaki(imagem.dataset.ilustrar);
+      if (ilustracao) {
+        const alvo = imagem.closest('.card__photo--com-selo') || imagem;
+        alvo.outerHTML = ilustracao;
+        return;
+      }
+    }
+
     const aviso = document.createElement('div');
     aviso.className = `${imagem.className} photo-missing`;
     aviso.textContent = imagem.classList.contains('card__photo') ? 'Foto em produção' : imagem.alt;

@@ -10,7 +10,13 @@ KYODO.router = (function () {
   'use strict';
 
   const PAGINA_PADRAO = 'inicio';
-  const SUBPAGINA_PADRAO_CARDAPIO = 'temakis';
+  /**
+   * Subpágina que o cardápio abre quando nenhuma é indicada no endereço.
+   * No celular, o Festival vem primeiro (recomendação do TCC, Quadro 24);
+   * no computador, "Os temakis". O limite é o mesmo do css/responsive.css.
+   */
+  const CELULAR = window.matchMedia('(max-width: 900px)');
+  const subpaginaPadraoDoCardapio = () => (CELULAR.matches ? 'festival' : 'temakis');
   const SUBPAGINAS_CARDAPIO = ['festival', 'temakis', 'entradas', 'bebidas'];
 
   /** Espera a página ficar visível antes de rolar até a seção. */
@@ -56,12 +62,15 @@ KYODO.router = (function () {
     ativarPorAtributo('.sidebar-page', 'page', pagina);
     atualizarNavegacao(pagina);
 
-    const fundo = document.querySelector('[data-fundo]');
-    fundo.style.backgroundImage = `url("${urlImagem(FUNDOS[pagina])}")`;
+    // A foto de fundo só aparece no computador; no celular nem é pedida (economiza dados)
+    if (!CELULAR.matches) {
+      const fundo = document.querySelector('[data-fundo]');
+      fundo.style.backgroundImage = `url("${urlImagem(FUNDOS[pagina])}")`;
+    }
   }
 
   function mostrarSubpaginaDoCardapio(subpagina) {
-    const subpaginaValida = SUBPAGINAS_CARDAPIO.includes(subpagina) ? subpagina : SUBPAGINA_PADRAO_CARDAPIO;
+    const subpaginaValida = SUBPAGINAS_CARDAPIO.includes(subpagina) ? subpagina : subpaginaPadraoDoCardapio();
 
     ativarPorAtributo('.subpage', 'sub', subpaginaValida);
     ativarPorAtributo('.submenu a', 'sub', subpaginaValida);

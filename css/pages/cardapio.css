@@ -2,10 +2,11 @@
    Página Cardápio
    ========================================================================== */
 
-/* Quadro "O que mudou no cardápio" */
+/* Quadro "O que saiu do cardápio" */
 .menu-changes {
   display: flex;
   flex-wrap: wrap;
+  align-items: baseline;
   gap: 8px 26px;
   margin: 12px 0 4px;
   padding: 10px 14px;
@@ -13,8 +14,12 @@
   font-size: 12.5px;
 }
 
-.menu-changes strong {
+.menu-changes__title {
   color: var(--color-gold);
+}
+
+.menu-changes__note {
+  color: var(--color-muted);
 }
 
 /* Título de cada categoria (alvo da rolagem pela lista de categorias) */

@@ -1,5 +1,11 @@
 /* ==========================================================================
    Responsivo (até 900px): layout de coluna única para celular e tablet
+
+   Regras de leitura no celular usadas aqui:
+   - texto corrido com pelo menos 15px e textos de apoio com pelo menos 13px;
+   - tudo que se toca com pelo menos 44px de altura (recomendação Apple/Google);
+   - campos de formulário com 16px, para o iPhone não dar zoom ao tocar;
+   - pouca coisa fixa na tela: só o menu fica preso no topo.
    ========================================================================== */
 
 @media (max-width: 900px) {
@@ -7,66 +13,79 @@
     background: var(--color-sidebar);
   }
 
+  p,
+  li {
+    font-size: 15px;
+  }
+
+  .text-small {
+    font-size: 13px;
+  }
+
   .page-background,
   .main-nav--desktop,
   .sidebar__logo,
   .sidebar__divider,
   .sidebar__location,
-  .social-links,
+  .sidebar .social-links,
   .hide-mobile {
     display: none;
   }
 
-  /* ---------- Cabeçalho e navegação fixos ---------- */
+  /* ---------- Cabeçalho (rola junto) e menu (fica preso no topo) ---------- */
 
   .mobile-header {
-    position: sticky;
-    top: 0;
-    z-index: 20;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 12px 16px;
-    border-bottom: 1px solid var(--color-line);
-    background: var(--color-nav-bg);
+    padding: 10px 16px;
+    background: var(--color-sidebar); /* mesma cor do fundo do logo */
   }
 
   .mobile-header img,
   .mobile-header .photo-missing {
-    height: 36px;
+    width: auto;
+    height: 40px;
   }
 
   .mobile-header span {
     color: var(--color-muted);
-    font-size: 11px;
+    font-size: 12px;
   }
 
   .mobile-nav {
     position: sticky;
-    top: var(--mobile-header-height);
-    z-index: 19;
+    top: 0;
+    z-index: 20;
     display: block;
   }
 
-  .main-nav {
-    flex-wrap: nowrap;
-    gap: 6px;
+  /* As 5 páginas lado a lado, sem rolagem: tudo visível de uma vez */
+  .main-nav--mobile {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 4px;
     margin: 0;
-    padding: 10px 12px;
-    overflow-x: auto;
+    padding: 8px;
     border-bottom: 1px solid var(--color-line);
     background: var(--color-sidebar);
   }
 
-  .main-nav a {
-    padding: 7px 12px;
-    border-radius: 16px;
+  .main-nav--mobile a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 2px;
+    border-radius: 8px;
     background: #2a2a2a;
-    font-size: 12px;
-    white-space: nowrap;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-align: center;
   }
 
-  .main-nav a.is-active {
+  .main-nav--mobile a.is-active {
     background: var(--color-gold);
     color: var(--color-sidebar);
   }
@@ -83,17 +102,29 @@
   }
 
   .sidebar-page.is-active {
-    padding: 16px 16px 0;
+    padding: 20px 16px 0;
+  }
+
+  .title-gold {
+    font-size: 22px;
+  }
+
+  .subtitle-gold {
+    font-size: 17px;
+  }
+
+  .panel-title {
+    font-size: 18px;
   }
 
   .content {
     max-width: none;
     margin: 0;
-    padding: 0 0 110px;
+    padding: 0;
   }
 
   .panel {
-    padding: 18px 16px;
+    padding: 20px 16px;
     background: var(--color-sidebar);
   }
 
@@ -102,32 +133,81 @@
     margin: 16px;
   }
 
-  /* ---------- Submenu e categorias com rolagem horizontal ---------- */
+  .news-card p,
+  .news-card a {
+    font-size: 15px;
+  }
 
-  .submenu,
-  .category-list {
+  .news-card a {
+    display: inline-block;
+    padding: 12px 0 6px;
+  }
+
+  /* ---------- Botões, preços e notas ---------- */
+
+  .btn {
     display: flex;
-    gap: 6px;
-    overflow-x: auto;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    font-size: 15px;
+  }
+
+  .btn--inline {
+    width: 100%;
+  }
+
+  .price-table__row {
+    padding: 5px 0;
+    font-size: 15px;
+  }
+
+  .rating span {
+    font-size: 12px;
+  }
+
+  .status-aberto {
+    font-size: 12px;
+  }
+
+  /* ---------- Submenu do cardápio: 2 x 2, tudo visível ---------- */
+
+  .submenu {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
   }
 
   .submenu a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
     margin: 0;
-    padding: 7px 10px;
-    font-size: 11.5px;
-    white-space: nowrap;
+    padding: 4px 6px;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.2;
   }
 
+  /* ---------- Categorias: quebram em linhas, sem rolagem escondida ---------- */
+
   .category-list {
-    padding-bottom: 4px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
   }
 
   .category-list__item {
+    align-items: center;
     gap: 6px;
     width: auto;
-    padding: 5px 10px;
+    min-height: 40px;
+    padding: 0 14px;
     border: 1px solid #555;
-    border-radius: 14px;
+    border-radius: 20px;
+    font-size: 14px;
     white-space: nowrap;
   }
 
@@ -140,17 +220,17 @@
 
   .card-grid .card {
     flex-direction: row;
-    gap: 10px;
-    padding: 10px 0;
+    gap: 12px;
+    padding: 12px 0;
     border-bottom: 1px solid #2c2c2c;
     background: none;
   }
 
   .card-grid .card__photo {
-    flex: 0 0 92px;
-    width: 92px;
-    height: 92px;
-    border-radius: 6px;
+    flex: 0 0 104px;
+    width: 104px;
+    height: 104px;
+    border-radius: 8px;
   }
 
   .card-grid .card__body {
@@ -158,7 +238,50 @@
     padding: 0;
   }
 
-  /* ---------- Grades viram uma coluna ---------- */
+  .card__title {
+    font-size: 16px;
+  }
+
+  .card__description {
+    font-size: 14px;
+  }
+
+  .tag {
+    font-size: 12px;
+    padding: 3px 9px;
+  }
+
+  /* Na miniatura do celular, a etiqueta vira uma faixa fina no rodapé da foto */
+  .card__selo {
+    right: 0;
+    bottom: 0;
+    left: 0;
+    padding: 2px 0;
+    border-radius: 0;
+    font-size: 11px;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .menu-changes {
+    font-size: 14px;
+  }
+
+  .menu-section-title {
+    font-size: 15px;
+    scroll-margin-top: 72px; /* não fica escondido atrás do menu fixo */
+  }
+
+  .section-title,
+  .about-hero {
+    scroll-margin-top: 72px; /* para não ficar atrás do menu fixo ao clicar nos atalhos */
+  }
+
+  .section-title {
+    font-size: 15px;
+  }
+
+  /* ---------- Sobre nós, contato e perguntas frequentes ---------- */
 
   .about-hero,
   .grid-2,
@@ -166,13 +289,145 @@
     grid-template-columns: 1fr;
   }
 
+  .about-hero__title {
+    font-size: 24px;
+  }
+
   .timeline {
     grid-template-columns: 1fr 1fr;
   }
+
+  .timeline li {
+    font-size: 14px;
+  }
+
+  .anchor-list a {
+    padding: 13px 0;
+    font-size: 15px;
+  }
+
+  .hours-table__row {
+    padding: 11px 0;
+    font-size: 15px;
+  }
+
+  .quote cite {
+    font-size: 13px;
+  }
+
+  .faq summary {
+    padding: 12px 0;
+    font-size: 15px;
+  }
+
+  .faq details {
+    padding: 0;
+  }
+
+  .faq details p {
+    padding-bottom: 12px;
+    font-size: 15px;
+  }
+
+  /* Campos com 16px: abaixo disso o iPhone dá zoom ao tocar no campo */
+  input,
+  textarea {
+    min-height: 48px;
+    padding: 12px;
+    font-size: 16px;
+  }
+
+  .consent {
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    font-size: 14px;
+  }
+
+  .consent input {
+    flex: 0 0 22px;
+    width: 22px;
+    height: 22px;
+    min-height: 0;
+    margin: 0;
+  }
+
+  /* ---------- Rodapé do celular ---------- */
+
+  .mobile-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    padding: 28px 16px 90px; /* espaço para a faixa de aviso e o botão do WhatsApp */
+    border-top: 1px solid var(--color-line);
+    background: var(--color-sidebar); /* mesma cor do fundo do logo */
+    text-align: center;
+  }
+
+  .mobile-footer img {
+    width: auto;
+    height: 44px;
+  }
+
+  .mobile-footer address {
+    font-size: 15px;
+    font-style: normal;
+    line-height: 1.6;
+  }
+
+  .mobile-footer .btn {
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .social-links--footer {
+    justify-content: center;
+    gap: 16px;
+    margin-top: 0;
+  }
+
+  .social-links--footer a {
+    width: 48px;
+    height: 48px;
+  }
+
+  .social-links--footer svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  /* ---------- Faixa de aviso compacta e botão do WhatsApp ---------- */
+
+  .demo-banner {
+    padding: 0 52px 0 16px;
+    font-size: 13px;
+    line-height: 44px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .demo-banner__curto {
+    display: inline;
+  }
+
+  .demo-banner__longo {
+    display: none;
+  }
+
+  .demo-banner__close {
+    top: 0;
+    right: 0;
+    width: 48px;
+    height: 44px;
+    font-size: 22px;
+  }
+
   .whatsapp-fab {
     right: 16px;
-    bottom: 80px;
-    width: 50px;
-    height: 50px;
+    bottom: 60px;
+    width: 54px;
+    height: 54px;
   }
 }

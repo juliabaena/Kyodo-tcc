@@ -89,9 +89,10 @@
   color: #cfcfcf;
 }
 
-/* Cabeçalho e navegação exclusivos do mobile (ver responsive.css) */
+/* Cabeçalho, navegação e rodapé exclusivos do celular (ver responsive.css) */
 .mobile-header,
-.mobile-nav {
+.mobile-nav,
+.mobile-footer {
   display: none;
 }
 

@@ -16,4 +16,11 @@ KYODO.config = {
    * Os itens sem foto continuam nos dados e voltam a aparecer quando ganharem foto.
    */
   mostrarItensSemFoto: false,
+
+  /**
+   * true = os temakis sem foto aparecem com uma ilustração (js/ilustracoes.js),
+   * marcada como "Ilustração", para o cardápio mostrar os 36 sabores.
+   * Quando um temaki ganhar foto, basta preencher `foto` em cardapio.js.
+   */
+  ilustrarTemakisSemFoto: true,
 };

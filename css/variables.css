@@ -24,9 +24,6 @@
   --sidebar-left: 24.5vw;
   --sidebar-width: 290px;
 
-  /* Layout mobile */
-  --mobile-header-height: 61px;
-
   /* Tipografia */
   --font-base: Inter, "Segoe UI", Roboto, Arial, sans-serif;
   --font-size-base: 13px;

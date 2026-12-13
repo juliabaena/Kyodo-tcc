@@ -12,6 +12,14 @@
 
 html {
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%; /* impede o iPhone de aumentar o texto sozinho ao girar a tela */
+  text-size-adjust: 100%;
+}
+
+/* Contorno visível para quem navega pelo teclado */
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
 }
 
 body {

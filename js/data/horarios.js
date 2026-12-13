@@ -1,36 +1,65 @@
 /**
- * Horário de funcionamento.
- * Usado na tabela da página Contato e no "Hoje" da página inicial.
+ * Horário de funcionamento do salão.
+ * Fonte única para a tabela da página Contato, o "Hoje" da página inicial
+ * e o aviso "Aberto agora / Fechado agora".
+ *
+ * Cada período é [abre, fecha] no formato 'HH:MM'. Dia sem períodos = salão fechado.
  */
 (function () {
   'use strict';
 
-  const DIA_UTIL = '12h às 15h e 18h30 às 22h';
-  const SABADO = '12h às 22h';
-  // Site atual: "somente delivery"; Instagram: salão fechado. As duas informações batem assim:
-  const DOMINGO = 'Salão fechado · só delivery';
+  const DIA_UTIL = [['12:00', '15:00'], ['18:30', '22:00']];
+  const SABADO = [['12:00', '22:00']];
+  const DOMINGO = []; // salão fechado; o delivery funciona todos os dias
 
-  const DOMINGO_INDICE = 0; // Date.getDay(): 0 = domingo
-  const SABADO_INDICE = 6;
+  /** Períodos por dia da semana, na ordem de Date.getDay(): 0 = domingo ... 6 = sábado. */
+  const PERIODOS_DA_SEMANA = [DOMINGO, DIA_UTIL, DIA_UTIL, DIA_UTIL, DIA_UTIL, DIA_UTIL, SABADO];
+
+  const TEXTO_SALAO_FECHADO = 'Salão fechado · só delivery';
+
+  /** '18:30' → '18h30'; '12:00' → '12h' */
+  function formatarHora(hora) {
+    const [h, m] = hora.split(':');
+    return m === '00' ? `${Number(h)}h` : `${Number(h)}h${m}`;
+  }
+
+  /** [['12:00','15:00'], ['18:30','22:00']] → '12h às 15h e 18h30 às 22h' */
+  function descreverPeriodos(periodos) {
+    if (periodos.length === 0) return TEXTO_SALAO_FECHADO;
+    return periodos.map(([abre, fecha]) => `${formatarHora(abre)} às ${formatarHora(fecha)}`).join(' e ');
+  }
+
+  function minutosDoDia(hora) {
+    const [h, m] = hora.split(':').map(Number);
+    return h * 60 + m;
+  }
 
   KYODO.horarios = {
     tabela: [
-      { dias: 'Segunda a sexta', horario: DIA_UTIL },
-      { dias: 'Sábado', horario: SABADO },
-      { dias: 'Domingo', horario: DOMINGO },
+      { dias: 'Segunda a sexta', horario: descreverPeriodos(DIA_UTIL) },
+      { dias: 'Sábado', horario: descreverPeriodos(SABADO) },
+      { dias: 'Domingo', horario: descreverPeriodos(DOMINGO) },
       { dias: 'Feriados', horario: 'Consulte pelo WhatsApp' },
       { dias: 'Delivery', horario: 'Todos os dias' },
     ],
 
     /**
-     * Retorna o horário de um dia da semana.
+     * Horário de um dia da semana, em texto.
      * @param {number} diaDaSemana - valor de Date.getDay() (0 a 6)
-     * @returns {string}
      */
     doDia(diaDaSemana) {
-      if (diaDaSemana === DOMINGO_INDICE) return DOMINGO;
-      if (diaDaSemana === SABADO_INDICE) return SABADO;
-      return DIA_UTIL;
+      return descreverPeriodos(PERIODOS_DA_SEMANA[diaDaSemana]);
+    },
+
+    /**
+     * O salão está aberto neste momento? (Não considera feriados.)
+     * @param {Date} agora
+     */
+    estaAberto(agora) {
+      const minutos = agora.getHours() * 60 + agora.getMinutes();
+      return PERIODOS_DA_SEMANA[agora.getDay()].some(
+        ([abre, fecha]) => minutos >= minutosDoDia(abre) && minutos < minutosDoDia(fecha)
+      );
     },
   };
 })();
